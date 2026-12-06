@@ -789,7 +789,7 @@ MonoBehaviour:
       description: Just a level to test ennemies behavior
       icon: {fileID: 0}
       unlockCondition: 1
-      level: {fileID: 11400000, guid: 0fd90a8600095044ba7fca831dd1be22, type: 2}
+      level: {fileID: 11400000, guid: f441ab70e66490d43918c733fcf8d6fa, type: 2}
       quest: {fileID: 11400000, guid: b87f32c0993863846a41d79887db9f1b, type: 2}
       initialResources:
       - type: 1
@@ -861,18 +861,45 @@ MonoBehaviour:
       prefab: {fileID: 1892062940909772011, guid: aed297ff753c6f247b3ed66a41ac149b, type: 3}
       navigationProfile:
         m_value: SmallEnnemies
+    - type: ProtoEnnemyFly
+      prefab: {fileID: 8755813382996497091, guid: 04d553a2e95ff0a42a3e49f35ba5d57c, type: 3}
+      navigationProfile:
+        m_value: FlyingEnnemies
     navigationProfiles:
     - name: SmallEnnemies
       profile:
+        navigationType: 0
         buildingDetectionDistance: 10
-        canWalkOnWater: 1
         radius: 1
+        minSideDistance: 5
+        team: 1
+        canWalkOnWater: 1
         climbStep: 1
         climbCost: 2
         fallStep: 2
         fallCost: 2
+        nominalHeight: 3
+        minHeight: 1
+        spreadDistance: 1
+        maxStep: 2
+        stepCost: 1
+    - name: FlyingEnnemies
+      profile:
+        navigationType: 1
+        buildingDetectionDistance: 10
+        radius: 1
         minSideDistance: 5
         team: 1
+        canWalkOnWater: 1
+        climbStep: 1
+        climbCost: 1
+        fallStep: 2
+        fallCost: 1
+        nominalHeight: 4
+        minHeight: 1
+        spreadDistance: 1
+        maxStep: 2
+        stepCost: 1
     projectiles:
     - type: SimplePlayerProjectile
       prefab: {fileID: 9030378141569406407, guid: 87e9017554cad3b469d1f42ecbc47c60, type: 3}

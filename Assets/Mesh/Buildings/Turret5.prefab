@@ -143,6 +143,7 @@ MonoBehaviour:
   m_recoilDuration: 1
   m_recoilTarget: {fileID: 3717175037673376934}
   m_fireParticles: {fileID: 0}
+  m_targetNavigationType: 2
   m_energyStorage: 5
   m_energyUptake: 2
   m_fireDuration: 5

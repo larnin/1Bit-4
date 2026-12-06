@@ -30,6 +30,7 @@ public class EnemyBehaviourV2 : MonoBehaviour, EntityMoveTargetInterface
     private void Awake()
     {
         m_subscriberList.Add(new Event<DeathEvent>.LocalSubscriber(OnDeath, gameObject));
+        m_subscriberList.Add(new Event<GetNavigationTypeEvent>.LocalSubscriber(GetNavigationTypeForEvent, gameObject));
         m_subscriberList.Subscribe();
 
         m_deviation = Rand.UniformFloatDistribution(-m_maxDeviation, m_maxDeviation, StaticRandomGenerator<MT19937>.Get());
@@ -149,7 +150,7 @@ public class EnemyBehaviourV2 : MonoBehaviour, EntityMoveTargetInterface
         return building.gameObject;
     }
 
-    Vector3 EntityMoveTargetInterface.GetNextPos()
+    public Vector3 GetNextPos()
     {
         return new Vector3(m_nextPos.x, m_nextPos.y, m_nextPos.z);
     }
@@ -187,5 +188,28 @@ public class EnemyBehaviourV2 : MonoBehaviour, EntityMoveTargetInterface
         var posI = new Vector2Int(Mathf.RoundToInt(pos.x), Mathf.RoundToInt(pos.z));
 
         return surface.IsNavigable(posI);
+    }
+
+    public NavigationType GetNavigationType()
+    {
+        var surface = NavigationSystem.instance.GetSurface(m_navigationProfile.GetValue());
+        if (surface == null)
+            return NavigationType.Ground;
+
+        return surface.profile.navigationType;
+    }
+
+    void GetNavigationTypeForEvent(GetNavigationTypeEvent e)
+    {
+        e.navigationType = GetNavigationType();
+    }
+
+    public float GetNativationHeight(Vector2Int pos)
+    {
+        var surface = NavigationSystem.instance.GetSurface(m_navigationProfile.GetValue());
+        if (surface == null)
+            return -1;
+
+        return surface.GetHeight(pos);
     }
 }

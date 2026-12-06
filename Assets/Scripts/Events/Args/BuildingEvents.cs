@@ -50,3 +50,13 @@ public class GetVelocityEvent
     public Vector3 velocity = Vector3.zero;
 }
 
+public class GetNavigationTypeEvent
+{
+    public NavigationType navigationType = NavigationType.Ground;
+}
+
+public class GetTurretTargetNavigationTypeEvent
+{
+    public TurretTargetNavigationType targetType = TurretTargetNavigationType.All;
+}
+

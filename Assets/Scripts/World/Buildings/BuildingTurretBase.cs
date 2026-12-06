@@ -7,6 +7,13 @@ using System.Threading.Tasks;
 using Unity.Profiling;
 using UnityEngine;
 
+public enum TurretTargetNavigationType
+{
+    All,
+    Ground,
+    Air,
+}
+
 public abstract class BuildingTurretBase : BuildingBase
 {
     static readonly ProfilerMarker ms_profilerMarker = new ProfilerMarker(ProfilerCategory.Scripts, "BuildingTurretBase.OnUpdate");
@@ -19,6 +26,7 @@ public abstract class BuildingTurretBase : BuildingBase
     [SerializeField] float m_recoilDuration = 0.5f;
     [SerializeField] Transform m_recoilTarget;
     [SerializeField] ParticleSystem m_fireParticles;
+    [SerializeField] TurretTargetNavigationType m_targetNavigationType = TurretTargetNavigationType.All;
 
     TurretBehaviour m_turret;
 
@@ -41,6 +49,7 @@ public abstract class BuildingTurretBase : BuildingBase
         base.Awake();
 
         m_subscriberList.Add(new Event<DeathEvent>.LocalSubscriber(OnDeath, gameObject));
+        m_subscriberList.Add(new Event<GetTurretTargetNavigationTypeEvent>.LocalSubscriber(GetTargetType, gameObject));
         m_subscriberList.Subscribe();
     }
 
@@ -92,7 +101,7 @@ public abstract class BuildingTurretBase : BuildingBase
                 {
                     m_updateTargetTimer = updateTargetDelay;
 
-                    m_target = GetTarget(GetGroundCenter(), m_range, TeamEx.GetOppositeTeam(GetTeam()));
+                    m_target = GetTarget(GetGroundCenter(), m_range, TeamEx.GetOppositeTeam(GetTeam()), m_targetNavigationType);
                 }
             }
 
@@ -124,10 +133,12 @@ public abstract class BuildingTurretBase : BuildingBase
         }
     }
 
-    public static GameObject GetTarget(Vector3 center, float radius, Team team)
+    public static GameObject GetTarget(Vector3 center, float radius, Team team, TurretTargetNavigationType targetType)
     {
         var entity = EntityList.instance.GetNearestEntity(center, radius, team, AliveType.Alive);
-        var building = BuildingList.instance.GetNearestBuildingInRadius(center, radius, team, AliveType.Alive);
+        BuildingBase building = null;
+        if(targetType != TurretTargetNavigationType.Air)
+            building = BuildingList.instance.GetNearestBuildingInRadius(center, radius, team, AliveType.Alive);
 
         if (entity == null && building == null)
             return null;
@@ -332,5 +343,10 @@ public abstract class BuildingTurretBase : BuildingBase
         var jsonRecoilTimer = obj.GetElement("recoilTimer");
         if (jsonRecoilTimer != null && jsonRecoilTimer.IsJsonNumber())
             m_recoilTimer = jsonRecoilTimer.Float();
+    }
+
+    void GetTargetType(GetTurretTargetNavigationTypeEvent e)
+    {
+        e.targetType = m_targetNavigationType;
     }
 }

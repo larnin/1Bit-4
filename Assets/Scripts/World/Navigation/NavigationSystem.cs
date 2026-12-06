@@ -96,7 +96,8 @@ public class NavigationSystem : MonoBehaviour
             if (m_surfaces.Count == 0)
                 return;
 
-            NavigationSurface surface = m_surfaces["FlyingEnnemies"];
+            //NavigationSurface surface = m_surfaces["FlyingEnnemies"];
+            NavigationSurface surface = m_surfaces["SmallEnnemies"];
 
             if (surface != null)
             {

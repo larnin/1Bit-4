@@ -21,6 +21,8 @@ public class EntityMoveV2 : MonoBehaviour
     [SerializeField] float m_moveSpeed = 1;
     [SerializeField] float m_acceleration = 1;
     [SerializeField] float m_rotationSpeed = 1;
+    [SerializeField] float m_flyVerticalSpeed = 1;
+    [SerializeField] float m_flyVerticalAcceleration = 1;
 
     EntityMoveTargetInterface m_moveInterface;
 
@@ -35,11 +37,22 @@ public class EntityMoveV2 : MonoBehaviour
     float m_jumpTimeMax = 0;
     float m_avoidanceVelocityMultiplier = 1;
 
+    float m_flyYSpeed = 0;
+
     SubscriberList m_subscriberList = new SubscriberList();
 
     private void Start()
     {
         m_moveInterface = GetComponent<EntityMoveTargetInterface>();
+
+        /*
+        if (IsFlying())
+        {
+            var pos = transform.position;
+            float height = GetFlyHeight(pos);
+            transform.position = new Vector3(pos.x, height, pos.z);
+        }
+        */
     }
 
     private void Awake()
@@ -125,7 +138,9 @@ public class EntityMoveV2 : MonoBehaviour
 
             Vector3 moveDir = new Vector3(Mathf.Cos(m_angle), 0, Mathf.Sin(m_angle));
             Vector3 newPos = transform.position + moveDir * Time.deltaTime * m_speed;
-            newPos.y = GetHeight(newPos);
+            if (!IsFlying())
+                newPos.y = GetHeight(newPos);
+            else newPos.y = UpdateFlyHeight(newPos);
 
             MoveTo(newPos);
 
@@ -259,6 +274,26 @@ public class EntityMoveV2 : MonoBehaviour
         return newPos.y;
     }
 
+    float GetFlyHeight(Vector3 newPos)
+    {
+
+        Vector2Int point = new Vector2Int(Mathf.RoundToInt(newPos.x), Mathf.RoundToInt(newPos.z));
+        Vector2 offset = new Vector2(newPos.x - point.x, newPos.z - point.y) + new Vector2(0.5f, 0.5f);
+        Vector2Int offsetDir = new Vector2Int(Mathf.Sign(offset.x) >= 0 ? 1 : -1, Mathf.Sign(offset.y) >= 0 ? 1 : -1);
+        offset.x = Mathf.Abs(offset.x);
+        offset.y = Mathf.Abs(offset.y);
+
+        float heightCenter = m_moveInterface.GetNativationHeight(point);
+        float heightX = m_moveInterface.GetNativationHeight(point + new Vector2Int(offsetDir.x, 0));
+        float heightY = m_moveInterface.GetNativationHeight(point + new Vector2Int(0, offsetDir.y));
+        float heightXY = m_moveInterface.GetNativationHeight(point + offsetDir);
+
+        float blendCenterX = heightCenter * (1 - offset.x) + heightX * offset.x;
+        float blendXY = heightY * (1 - offset.x) + heightXY * offset.x;
+
+        return blendCenterX * (1 - offset.y) + blendXY * offset.y;
+    }
+
     void UpdateJump()
     {
 
@@ -266,6 +301,10 @@ public class EntityMoveV2 : MonoBehaviour
 
     bool StartJump()
     {
+        if (IsFlying())
+            return false;
+
+        //todo jumping
         return false;
     }
 
@@ -346,6 +385,68 @@ public class EntityMoveV2 : MonoBehaviour
     {
         e.velocity = new Vector3(Mathf.Cos(m_angle), 0, Mathf.Sin(m_angle)) * m_speed;
     }
+
+    bool IsFlying()
+    {
+        if (m_moveInterface == null)
+            return false;
+
+        if (m_moveInterface.GetNavigationType() != NavigationType.Air)
+            return false;
+
+        return true;
+    }
+
+    float UpdateFlyHeight(Vector3 newPos)
+    {
+        float target = GetFlyHeight(newPos);
+        float offset = target - newPos.y;
+
+        float stopDistance =  GetVerticalStopDistance();
+
+        if (m_flyYSpeed < 0)
+        {
+            if (offset < 0)
+            {
+                if (stopDistance < offset)
+                    m_flyYSpeed += Time.deltaTime * m_flyVerticalAcceleration;
+                else
+                {
+                    m_flyYSpeed -= Time.deltaTime * m_flyVerticalAcceleration;
+                    if (m_flyYSpeed < -m_flyVerticalSpeed)
+                        m_flyYSpeed = -m_flyVerticalSpeed;
+                }
+            }
+            else m_flyYSpeed = 0;
+        }
+        else if (m_flyYSpeed > 0)
+        {
+            if (offset > 0)
+            {
+                if (stopDistance > offset)
+                    m_flyYSpeed -= Time.deltaTime * m_flyVerticalAcceleration;
+                else
+                {
+                    m_flyYSpeed -= Time.deltaTime * m_flyVerticalAcceleration;
+                    if (m_flyYSpeed > m_flyVerticalSpeed)
+                        m_flyYSpeed = m_flyVerticalSpeed;
+                }
+            }
+            else m_flyYSpeed = 0;
+        }
+        else if (offset > 0)
+            m_flyYSpeed += Time.deltaTime * m_flyVerticalAcceleration;
+        else if (offset < 0)
+            m_flyYSpeed -= Time.deltaTime * m_flyVerticalAcceleration;
+
+        return newPos.y + m_flyYSpeed * Time.deltaTime;
+    }
+
+    float GetVerticalStopDistance()
+    {
+        return (m_flyYSpeed * m_flyYSpeed)  / (2 * m_flyVerticalAcceleration);
+    }
+
     void Load(LoadLevelEvent e)
     {
         var jsonObj = e.obj.GetElement("entityMove");

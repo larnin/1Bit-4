@@ -7,8 +7,12 @@ using UnityEngine;
 
 public interface EntityMoveTargetInterface
 {
-    public abstract Vector3 GetNextPos();
-    public abstract bool CanMove();
+    public Vector3 GetNextPos();
+    public bool CanMove();
 
     public bool IsNavigable(Vector3Int pos);
+
+    public NavigationType GetNavigationType();
+
+    public float GetNativationHeight(Vector2Int pos);
 }

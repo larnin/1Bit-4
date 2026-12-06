@@ -49,6 +49,10 @@ public class ProjectileRocket : ProjectileSimple
         if (m_targetTeam == Team.Neutral)
             return;
 
-        m_target = BuildingTurretBase.GetTarget(transform.position, m_searchRadius, m_targetTeam);
+        TurretTargetNavigationType targetType = TurretTargetNavigationType.All;
+        if (m_caster != null)
+            targetType = Event<GetTurretTargetNavigationTypeEvent>.Broadcast(new GetTurretTargetNavigationTypeEvent(), m_caster).targetType;
+
+        m_target = BuildingTurretBase.GetTarget(transform.position, m_searchRadius, m_targetTeam, targetType);
     }
 }

@@ -441,8 +441,12 @@ public class NavigationSurface
             {
                 var building = BuildingList.instance.GetBuildingAt(new Vector3Int(end.x, endHeight + 1, end.y));
                 float buildingCost = 0;
-                if (!building.IsMoveValid(out buildingCost))
-                    return false;
+                if (building != null)
+                {
+                    building.IsMoveValid(out buildingCost);
+                    //if (!building.IsMoveValid(out buildingCost))
+                    //    return false;
+                }
 
                 cost += buildingCost;
             }

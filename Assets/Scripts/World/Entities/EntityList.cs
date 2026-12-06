@@ -153,7 +153,7 @@ public class EntityList : MonoBehaviour
         return m_entities[index];
     }
 
-    public GameEntity GetNearestEntity(Vector3 pos, float maxDistance, Team team, AliveType alive = AliveType.NotSet)
+    public GameEntity GetNearestEntity(Vector3 pos, float maxDistance, Team team, AliveType alive = AliveType.NotSet, TurretTargetNavigationType targetType = TurretTargetNavigationType.All)
     {
         if (m_chunks == null)
             return null;
@@ -210,6 +210,15 @@ public class EntityList : MonoBehaviour
 
                     if (!Utility.IsAliveFilter(e.gameObject, alive))
                         continue;
+
+                    if(targetType != TurretTargetNavigationType.All)
+                    {
+                        var navType = Event<GetNavigationTypeEvent>.Broadcast(new GetNavigationTypeEvent(), e.gameObject).navigationType;
+                        if (navType == NavigationType.Ground && targetType != TurretTargetNavigationType.Ground)
+                            continue;
+                        if (navType == NavigationType.Air && targetType != TurretTargetNavigationType.Air)
+                            continue;
+                    }
 
                     bestDist = dist;
                     bestEntity = e;

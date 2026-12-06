@@ -14,16 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_HudPrefab: {fileID: 0}
   positionName: Spawner
-  ennemiesPerSecond: 0
+  ennemiesPerSecond: 2
   ennemies:
   - entityType:
       m_value: ProtoEnnemyMelee
     weight: 1
-  onlyOneEnnemy: 0
+  onlyOneEnnemy: 1
   burstCount: 20
   burstDelay: 10
-  burstOnKey: 1
-  spawnSpawnerOnKey: 1
+  burstOnKey: 0
+  spawnSpawnerOnKey: 0
   angryLightNoiseSpeedOffset: 3
   angryLightNoiseAmplitude: 0.35
   angryLightBaseRange: 0.3
