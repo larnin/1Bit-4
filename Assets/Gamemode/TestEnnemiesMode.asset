@@ -17,7 +17,7 @@ MonoBehaviour:
   ennemiesPerSecond: 2
   ennemies:
   - entityType:
-      m_value: ProtoEnnemyMelee
+      m_value: ProtoEnnemyFly
     weight: 1
   onlyOneEnnemy: 1
   burstCount: 20

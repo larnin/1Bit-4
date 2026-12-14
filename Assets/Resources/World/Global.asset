@@ -895,7 +895,7 @@ MonoBehaviour:
         climbCost: 1
         fallStep: 2
         fallCost: 1
-        nominalHeight: 4
+        nominalHeight: 2
         minHeight: 1
         spreadDistance: 1
         maxStep: 2
