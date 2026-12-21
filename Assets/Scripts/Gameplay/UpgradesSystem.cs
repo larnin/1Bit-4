@@ -24,7 +24,7 @@ public class QueuedUpgrade
     public int upgradeLevel = 0;
 }
 
-public class UpgradesSystem : MonoBehaviour
+public class UpgradesSystem : MonoBehaviour, IEnergyContainer
 {
     class StatInfo
     {
@@ -40,6 +40,9 @@ public class UpgradesSystem : MonoBehaviour
     Dictionary<BuildingType, List<StatInfo>> m_buildingStats = new Dictionary<BuildingType, List<StatInfo>>();
     Dictionary<UpgradeCategory, List<StatInfo>> m_categoryStats = new Dictionary<UpgradeCategory, List<StatInfo>>();
 
+    float m_wantedEnergy = 0;
+    float m_energyEfficiency = 1;
+
     SubscriberList m_subscriberList = new SubscriberList();
 
     static UpgradesSystem m_instance = null;
@@ -49,6 +52,7 @@ public class UpgradesSystem : MonoBehaviour
     {
         m_instance = this;
 
+        m_subscriberList.Add(new Event<GetEnergyContainerEvent>.Subscriber(GetEnergyContainer));
         m_subscriberList.Subscribe();
     }
 
@@ -62,7 +66,8 @@ public class UpgradesSystem : MonoBehaviour
 
     private void Update()
     {
-        if(m_upgradeQueue.Count > 0)
+        m_wantedEnergy = 0;
+        if (m_upgradeQueue.Count > 0)
         {
             if(ProcessUpgradeCost(m_upgradeQueue[0]))
             {
@@ -95,8 +100,15 @@ public class UpgradesSystem : MonoBehaviour
         var data = Global.instance.upgradeDatas.upgradeList[upgradeIndex].levels[level];
         float speed = GetUpgradeSpeed();
         float deltaPercent = 1;
+        m_wantedEnergy = 0;
         foreach(var r in data.costPerSec.cost)
         {
+            if (r.type == ResourceType.Energy)
+            {
+                m_wantedEnergy += r.count;
+                continue;
+            }
+
             if (!ResourceSystem.instance.HaveResource(r.type))
                 return false;
 
@@ -114,9 +126,15 @@ public class UpgradesSystem : MonoBehaviour
         }
 
         m_upgradeProgress += deltaPercent * Time.deltaTime * speed;
+        m_wantedEnergy *= deltaPercent;
+        if (m_energyEfficiency < deltaPercent)
+            deltaPercent = m_energyEfficiency;
 
         foreach(var r in data.costPerSec.cost)
         {
+            if (r.type == ResourceType.Energy)
+                continue;
+
             float value = r.count * deltaPercent * Time.deltaTime * speed;
             ResourceSystem.instance.RemoveResource(r.type, value);
         }
@@ -412,4 +430,22 @@ public class UpgradesSystem : MonoBehaviour
         //todo connect this value to number of research centers
         return 1;
     }
+
+    public void GetEnergyContainer(GetEnergyContainerEvent e)
+    {
+        e.energyContainers.Add(this);
+    }
+
+    public virtual float EnergyGeneration() { return 0; }
+    public virtual float EnergyUptakeWanted() { return m_wantedEnergy; }
+    public virtual void EnergyUptake(float value) 
+    {
+        if (m_wantedEnergy <= 0.0001f)
+            m_energyEfficiency = 1;
+        else m_energyEfficiency = value / m_wantedEnergy; 
+    }
+    public virtual EnergyUptakePriority EnergyPriority() { return EnergyUptakePriority.consumption; }
+    public virtual float EnergyStorageValue() { return 0; }
+    public virtual float EnergyStorageMax() { return 0; }
+    public virtual void ConsumeStoredEnergy(float value) { }
 }

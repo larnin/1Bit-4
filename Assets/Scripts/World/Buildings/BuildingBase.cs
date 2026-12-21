@@ -73,7 +73,7 @@ public enum BuildingPlaceType
     PositionLocked,
 }
 
-public abstract class BuildingBase : MonoBehaviour
+public abstract class BuildingBase : MonoBehaviour, IEnergyContainer
 {
     [SerializeField] protected Transform m_meshComponent;
     [SerializeField] GameObject m_selectionPopupPrefab;

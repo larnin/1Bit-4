@@ -119,6 +119,8 @@ public class ResourceSystem : MonoBehaviour
         if (ConnexionSystem.instance == null)
             return;
 
+        var containers = Event<GetEnergyContainerEvent>.Broadcast(new GetEnergyContainerEvent()).energyContainers;
+
         int nbBuilding = ConnexionSystem.instance.GetConnectedBuildingNb();
         for (int i = 0; i < nbBuilding; i++)
         {
@@ -126,6 +128,13 @@ public class ResourceSystem : MonoBehaviour
             energy.production += b.EnergyGeneration();
             energy.storageMax += b.EnergyStorageMax();
             energy.stored += b.EnergyStorageValue();
+        }
+
+        foreach(var c in containers)
+        {
+            energy.production += c.EnergyGeneration();
+            energy.storageMax += c.EnergyStorageMax();
+            energy.stored += c.EnergyStorageValue();
         }
 
         float consumptionWanted = 0;
@@ -139,6 +148,13 @@ public class ResourceSystem : MonoBehaviour
             else storageWanted += b.EnergyUptakeWanted();
         }
 
+        foreach (var c in containers)
+        {
+            if (c.EnergyPriority() == EnergyUptakePriority.consumption)
+                consumptionWanted += c.EnergyUptakeWanted();
+            else storageWanted += c.EnergyUptakeWanted();
+        }
+
         float consumptionPercent = 1;
         float storagePercent = 1;
         if (energy.production < consumptionWanted)
@@ -148,7 +164,7 @@ public class ResourceSystem : MonoBehaviour
         }
         else if (energy.production < consumptionWanted + storageWanted)
             storagePercent = (energy.production - consumptionWanted) / storageWanted;
-        if(consumptionPercent < 1 && energy.stored > 0)
+        if (consumptionPercent < 1 && energy.stored > 0)
         {
             float deltaConsumption = (consumptionWanted - energy.production) * Time.deltaTime;
 
@@ -174,6 +190,14 @@ public class ResourceSystem : MonoBehaviour
 
                 b.ConsumeStoredEnergy(stored * toRemovePercent);
             }
+
+            foreach (var c in containers)
+            {
+                float stored = c.EnergyStorageValue();
+                if (stored == 0)
+                    continue;
+                c.ConsumeStoredEnergy(stored * toRemovePercent);
+            }
         }
 
         for (int i = 0; i < nbBuilding; i++)
@@ -184,6 +208,15 @@ public class ResourceSystem : MonoBehaviour
                 value *= consumptionPercent;
             else value *= storagePercent;
             b.EnergyUptake(value);
+        }
+
+        foreach(var c in containers)
+        {
+            float value = c.EnergyUptakeWanted();
+            if (c.EnergyPriority() == EnergyUptakePriority.consumption)
+                value *= consumptionPercent;
+            else value *= storagePercent;
+            c.EnergyUptake(value);
         }
 
         energy.consumption = consumptionWanted + storageWanted * storagePercent;
