@@ -56,6 +56,9 @@ public class Stats : MonoBehaviour
                 if (v.type == e.type)
                     e.value += v.value;
             }
+
+            if (UpgradesSystem.instance != null)
+                e.value += UpgradesSystem.instance.GetStatValue(gameObject, e.type);
         }
 
         foreach(var v in m_localStats)

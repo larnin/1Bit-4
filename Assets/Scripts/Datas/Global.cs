@@ -64,6 +64,9 @@ public class Global : ScriptableObject
     [SerializeField] StatsData m_statsDatas;
     public StatsData statsDatas { get { return m_statsDatas; } }
 
+    [SerializeField] UpgradeDatas m_upgradeDatas;
+    public UpgradeDatas upgradeDatas { get { return m_upgradeDatas; } }
+
     [SerializeField] TipsDatas m_tipsDatas;
     public TipsDatas tipsDatas { get { return m_tipsDatas; } }
 
