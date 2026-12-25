@@ -75,6 +75,6 @@ public class QuestSystemNodeComplete : QuestSystemNode
 
     public override VisualElement GetDetailElement()
     {
-        return QuestSystemEditorUtility.CreateLabel("Triggers the completion of the current map");
+        return SystemEditorUtility.CreateLabel("Triggers the completion of the current map");
     }
 }

@@ -16,7 +16,7 @@ public class QuestSubObjectiveViewStopGamemode : QuestSubObjectiveViewBase
 
     protected override VisualElement GetElementInternal()
     {
-        return QuestSystemEditorUtility.CreateTextField(m_subObjective.name, "Name", OnNameChange);
+        return SystemEditorUtility.CreateTextField(m_subObjective.name, "Name", OnNameChange);
     }
 
     void OnNameChange(ChangeEvent<string> name)

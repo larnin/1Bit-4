@@ -23,7 +23,7 @@ public class QuestSubObjectiveViewConstructBuilding : QuestSubObjectiveViewBase
         completion.RegisterValueChangedCallback(OnBuildingChange);
         element.Add(completion);
 
-        element.Add(QuestSystemEditorUtility.CreateIntField(m_subObjective.count, "Count", OnCountChange));
+        element.Add(SystemEditorUtility.CreateIntField(m_subObjective.count, "Count", OnCountChange));
 
         return element;
     }

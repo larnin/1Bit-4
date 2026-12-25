@@ -19,19 +19,19 @@ public class QuestSubObjectiveViewSpawnObject : QuestSubObjectiveViewBase
     {
         var element = new VisualElement();
 
-        VisualElement prefabElement = QuestSystemEditorUtility.CreateObjectField("Prefab", typeof(GameObject), false, m_subObjective.prefab, OnPrefabChange);
+        VisualElement prefabElement = SystemEditorUtility.CreateObjectField("Prefab", typeof(GameObject), false, m_subObjective.prefab, OnPrefabChange);
         element.Add(prefabElement);
 
-        VisualElement nameElement = QuestSystemEditorUtility.CreateTextField(m_subObjective.name, "Name", OnNameChange);
+        VisualElement nameElement = SystemEditorUtility.CreateTextField(m_subObjective.name, "Name", OnNameChange);
         element.Add(nameElement);
 
-        VisualElement locationElement = QuestSystemEditorUtility.CreateTextField(m_subObjective.location, "Location", OnLocationChange);
+        VisualElement locationElement = SystemEditorUtility.CreateTextField(m_subObjective.location, "Location", OnLocationChange);
         element.Add(locationElement);
 
-        VisualElement waitElement = QuestSystemEditorUtility.CreateCheckbox("Wait task completion", m_subObjective.waitTaskComplete, OnWaitChange);
+        VisualElement waitElement = SystemEditorUtility.CreateCheckbox("Wait task completion", m_subObjective.waitTaskComplete, OnWaitChange);
         element.Add(waitElement);
 
-        VisualElement destroyElement = QuestSystemEditorUtility.CreateCheckbox("Destroy on objective completion", m_subObjective.destroyOnObjectiveComplete, OnDestroyChange);
+        VisualElement destroyElement = SystemEditorUtility.CreateCheckbox("Destroy on objective completion", m_subObjective.destroyOnObjectiveComplete, OnDestroyChange);
         element.Add(destroyElement);
 
         return element;

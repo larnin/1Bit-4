@@ -16,7 +16,7 @@ public class QuestSubObjectiveViewTimer : QuestSubObjectiveViewBase
 
     protected override VisualElement GetElementInternal()
     {
-        return QuestSystemEditorUtility.CreateFloatField(m_subObjective.duration, "Duration", OnDurationChange);
+        return SystemEditorUtility.CreateFloatField(m_subObjective.duration, "Duration", OnDurationChange);
     }
 
     void OnDurationChange(ChangeEvent<float> newDuration)

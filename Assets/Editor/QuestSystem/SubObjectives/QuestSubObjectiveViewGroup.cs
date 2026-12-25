@@ -30,7 +30,7 @@ public class QuestSubObjectiveViewGroup : QuestSubObjectiveViewBase
         block.Add(m_subObjectiveContainer);
         DrawObjectivesContainer();
 
-        m_addSubObjectiveButton = QuestSystemEditorUtility.CreateButton("Add Sub Objective", OnClickAddObjective);
+        m_addSubObjectiveButton = SystemEditorUtility.CreateButton("Add Sub Objective", OnClickAddObjective);
         block.Add(m_addSubObjectiveButton);
 
         return block;
@@ -80,7 +80,7 @@ public class QuestSubObjectiveViewGroup : QuestSubObjectiveViewBase
     VisualElement DrawOneSubObjective(QuestSubObjectiveViewBase subObjectiveView)
     {
         var box = new Box();
-        QuestSystemEditorUtility.SetContainerStyle(box, 2, new Color(0.6f, 0.6f, 0.6f), 1, 3, new Color(0.2f, 0.2f, 0.2f, 0.1f));
+        SystemEditorUtility.SetContainerStyle(box, 2, new Color(0.6f, 0.6f, 0.6f), 1, 3, new Color(0.2f, 0.2f, 0.2f, 0.1f));
 
         var objective = subObjectiveView.GetSubObjective();
         if (objective != null)
@@ -93,7 +93,7 @@ public class QuestSubObjectiveViewGroup : QuestSubObjectiveViewBase
                 var parent = hierarchy.ElementAt(0);
                 parent.style.flexDirection = FlexDirection.Row;
 
-                var deleteButton = QuestSystemEditorUtility.CreateButton("  X", () => { DeleteSubObjective(subObjectiveView.GetSubObjective()); });
+                var deleteButton = SystemEditorUtility.CreateButton("  X", () => { DeleteSubObjective(subObjectiveView.GetSubObjective()); });
                 deleteButton.style.width = 15;
                 parent.Add(deleteButton);
             }

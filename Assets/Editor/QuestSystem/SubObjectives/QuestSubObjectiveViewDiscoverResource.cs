@@ -19,8 +19,8 @@ public class QuestSubObjectiveViewDiscoverResource : QuestSubObjectiveViewBase
     {
         var element = new VisualElement();
 
-        element.Add(QuestSystemEditorUtility.CreateLabel("Number of block checked each second"));
-        element.Add(QuestSystemEditorUtility.CreateIntField(m_subObjective.checkSpeed, "Check Speed", OnCheckSpeedChange));
+        element.Add(SystemEditorUtility.CreateLabel("Number of block checked each second"));
+        element.Add(SystemEditorUtility.CreateIntField(m_subObjective.checkSpeed, "Check Speed", OnCheckSpeedChange));
 
         var resourceField = new EnumField("Block Type", m_subObjective.blockType);
         resourceField.RegisterValueChangedCallback(OnResourceChange);

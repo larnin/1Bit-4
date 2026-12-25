@@ -9,7 +9,7 @@ using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public static class QuestSystemEditorUtility
+public static class SystemEditorUtility
 {
     public static VisualElement AddClasses(this VisualElement element, params string[] classNames)
     {
@@ -33,7 +33,7 @@ public static class QuestSystemEditorUtility
         return element;
     }
 
-    public static Port CreatePort(this QuestSystemNode node, string portName = "", Orientation orientation = Orientation.Horizontal, Direction direction = Direction.Output, Port.Capacity capacity = Port.Capacity.Single)
+    public static Port CreatePort(this NodeBase node, string portName = "", Orientation orientation = Orientation.Horizontal, Direction direction = Direction.Output, Port.Capacity capacity = Port.Capacity.Single)
     {
         Port port = node.InstantiatePort(orientation, direction, capacity, typeof(bool));
 

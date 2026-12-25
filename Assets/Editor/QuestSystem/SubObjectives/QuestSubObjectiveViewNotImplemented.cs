@@ -14,7 +14,7 @@ public class QuestSubObjectiveViewNotImplemented : QuestSubObjectiveViewBase
 
     protected override VisualElement GetElementInternal()
     {
-        var label = QuestSystemEditorUtility.CreateLabel("<color=#FF0000>Not implemented !</color>");
+        var label = SystemEditorUtility.CreateLabel("<color=#FF0000>Not implemented !</color>");
         return label;
     }
 }

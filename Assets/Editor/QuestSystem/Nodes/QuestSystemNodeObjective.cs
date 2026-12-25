@@ -43,7 +43,7 @@ public class QuestSystemNodeObjective : QuestSystemNode
         view.Add(m_subObjectiveContainer);
         DrawObjectivesContainer();
 
-        m_addSubObjectiveButton = QuestSystemEditorUtility.CreateButton("Add Sub Objective", OnClickAddObjective);
+        m_addSubObjectiveButton = SystemEditorUtility.CreateButton("Add Sub Objective", OnClickAddObjective);
         block.Add(m_addSubObjectiveButton);
 
         return block;
@@ -105,16 +105,16 @@ public class QuestSystemNodeObjective : QuestSystemNode
     {
         var foldable = new Foldout() { text = "Texts", value = false };
 
-        foldable.Add(QuestSystemEditorUtility.CreateTextArea(m_objective.text.title, "Title", OnTitleChange));
+        foldable.Add(SystemEditorUtility.CreateTextArea(m_objective.text.title, "Title", OnTitleChange));
 
-        foldable.Add(QuestSystemEditorUtility.CreateLabel("Details:"));
+        foldable.Add(SystemEditorUtility.CreateLabel("Details:"));
 
         m_textDetailContainer = new VisualElement();
         foldable.Add(m_textDetailContainer);
 
         RefreshTextDetailContainer();
 
-        foldable.Add(QuestSystemEditorUtility.CreateButton("Add text", OnTextDetailAdd));
+        foldable.Add(SystemEditorUtility.CreateButton("Add text", OnTextDetailAdd));
 
         return foldable;
     }
@@ -127,13 +127,13 @@ public class QuestSystemNodeObjective : QuestSystemNode
         {
             int index = i;
 
-            var elem = QuestSystemEditorUtility.CreateHorizontalLayout();
+            var elem = SystemEditorUtility.CreateHorizontalLayout();
 
-            var text = QuestSystemEditorUtility.CreateTextArea(m_objective.text.details[i], "", (x) => { OnTextDetailChange(index, x); });
+            var text = SystemEditorUtility.CreateTextArea(m_objective.text.details[i], "", (x) => { OnTextDetailChange(index, x); });
             text.style.flexGrow = 1;
             elem.Add(text);
 
-            var deleteButton = QuestSystemEditorUtility.CreateButton("X", () => { OnTextDetailRemove(index); });
+            var deleteButton = SystemEditorUtility.CreateButton("X", () => { OnTextDetailRemove(index); });
             deleteButton.style.width = 15;
             parent.Add(deleteButton);
             elem.Add(deleteButton);
@@ -173,7 +173,7 @@ public class QuestSystemNodeObjective : QuestSystemNode
     VisualElement DrawOneSubObjective(QuestSubObjectiveViewBase subObjectiveView)
     {
         var box = new Box();
-        QuestSystemEditorUtility.SetContainerStyle(box, 2, new Color(0.6f, 0.6f, 0.6f), 1, 3, new Color(0.2f, 0.2f, 0.2f, 0.1f));
+        SystemEditorUtility.SetContainerStyle(box, 2, new Color(0.6f, 0.6f, 0.6f), 1, 3, new Color(0.2f, 0.2f, 0.2f, 0.1f));
 
         var objective = subObjectiveView.GetSubObjective();
         if(objective != null)
@@ -186,7 +186,7 @@ public class QuestSystemNodeObjective : QuestSystemNode
                 var parent = hierarchy.ElementAt(0);
                 parent.style.flexDirection = FlexDirection.Row;
 
-                var deleteButton = QuestSystemEditorUtility.CreateButton("  X", () => { DeleteSubObjective(subObjectiveView.GetSubObjective()); });
+                var deleteButton = SystemEditorUtility.CreateButton("  X", () => { DeleteSubObjective(subObjectiveView.GetSubObjective()); });
                 deleteButton.style.width = 15;
                 parent.Add(deleteButton);
             }

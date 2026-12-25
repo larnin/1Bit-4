@@ -14,7 +14,7 @@ public class QuestSubObjectiveViewEmpty : QuestSubObjectiveViewBase
 
     protected override VisualElement GetElementInternal()
     {
-        var label = QuestSystemEditorUtility.CreateLabel("No parameters");
+        var label = SystemEditorUtility.CreateLabel("No parameters");
         return label;
     }
 }

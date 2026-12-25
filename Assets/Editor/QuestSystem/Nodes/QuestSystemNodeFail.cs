@@ -75,6 +75,6 @@ public class QuestSystemNodeFail : QuestSystemNode
 
     public override VisualElement GetDetailElement()
     {
-        return QuestSystemEditorUtility.CreateLabel("Cancel the player progression. He will need to retry this level.");
+        return SystemEditorUtility.CreateLabel("Cancel the player progression. He will need to retry this level.");
     }
 }

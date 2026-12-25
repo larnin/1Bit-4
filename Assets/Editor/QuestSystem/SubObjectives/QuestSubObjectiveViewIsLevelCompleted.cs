@@ -18,7 +18,7 @@ public class QuestSubObjectiveViewIsLevelCompleted : QuestSubObjectiveViewBase
     protected override VisualElement GetElementInternal()
     {
         var element = new VisualElement();
-        element.Add(QuestSystemEditorUtility.CreateTextField(m_subObjective.levelName, "Level Name", OnQuestChange));
+        element.Add(SystemEditorUtility.CreateTextField(m_subObjective.levelName, "Level Name", OnQuestChange));
 
         var completion = new EnumField("Completion Type", m_subObjective.completionType);
         completion.RegisterValueChangedCallback(OnCompletionChange);

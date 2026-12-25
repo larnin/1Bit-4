@@ -17,7 +17,7 @@ public class QuestSubObjectiveViewStartQuest : QuestSubObjectiveViewBase
 
     protected override VisualElement GetElementInternal()
     {
-        return QuestSystemEditorUtility.CreateObjectField("Quest", typeof(QuestScriptableObject), false, m_subObjective.quest, OnQuestChange);
+        return SystemEditorUtility.CreateObjectField("Quest", typeof(QuestScriptableObject), false, m_subObjective.quest, OnQuestChange);
     }
 
     void OnQuestChange(ChangeEvent<UnityEngine.Object> quest)

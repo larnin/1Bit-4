@@ -79,7 +79,7 @@ public abstract class QuestSubObjectiveViewBase
         container.Add(element);
 
         if(m_subObjective.CanFail())
-            container.Add(QuestSystemEditorUtility.CreateTextField(m_subObjective.failNodeName, "Fail Output", OnFailNodeChange));
+            container.Add(SystemEditorUtility.CreateTextField(m_subObjective.failNodeName, "Fail Output", OnFailNodeChange));
 
         if (m_subObjective.GetDetailCount() > 0)
             container.Add(GetDetailsElement());
@@ -102,7 +102,7 @@ public abstract class QuestSubObjectiveViewBase
         for(int i = 0; i < m_subObjective.GetDetailCount(); i++)
         {
             int index = i;
-            var field = QuestSystemEditorUtility.CreateIntField(m_subObjective.GetDetailSocket(index), m_subObjective.GetDetailName(index), (x) => { OnDetailSocketChange(index, x); });
+            var field = SystemEditorUtility.CreateIntField(m_subObjective.GetDetailSocket(index), m_subObjective.GetDetailName(index), (x) => { OnDetailSocketChange(index, x); });
             foldable.Add(field);
         }
 

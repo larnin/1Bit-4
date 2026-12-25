@@ -67,6 +67,6 @@ public class QuestSystemNodeStart : QuestSystemNode
 
     public override VisualElement GetDetailElement()
     {
-        return QuestSystemEditorUtility.CreateLabel("This is here everything start.");
+        return SystemEditorUtility.CreateLabel("This is here everything start.");
     }
 }

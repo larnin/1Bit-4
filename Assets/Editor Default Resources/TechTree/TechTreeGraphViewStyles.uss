@@ -1,0 +1,7 @@
+GridBackground
+{
+	--grid-background-color: var(--tech-colors-grid-light-grey-1);
+	--line-color: var(--tech-colors-grid-light-grey-1);
+	--thick-line-color: var(--tech-colors-grid-light-grey-3);
+	--spacing: var(--tech-metrics-grid);
+}

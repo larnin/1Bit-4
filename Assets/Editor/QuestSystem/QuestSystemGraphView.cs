@@ -272,7 +272,7 @@ public class QuestSystemGraphView : GraphView
         {
             node.UpdateStyle(false);
 
-            foreach (var edge in QuestSystemEditorUtility.GetAllOutEdge(node))
+            foreach (var edge in SystemEditorUtility.GetAllOutEdge(node))
                 SetEdgeStyle(edge, false);
         }
 
@@ -298,7 +298,7 @@ public class QuestSystemGraphView : GraphView
             if (namesError > 1)
                 AddError(namesError + " Nodes are named " + node.NodeName + ", names must be unique");
 
-            foreach (var edge in QuestSystemEditorUtility.GetAllOutEdge(node))
+            foreach (var edge in SystemEditorUtility.GetAllOutEdge(node))
             {
                 SetEdgeStyle(edge, false);
 
@@ -311,8 +311,8 @@ public class QuestSystemGraphView : GraphView
                 if (node == null)
                     continue;
 
-                var inType = QuestSystemEditorUtility.GetType(node);
-                var outType = QuestSystemEditorUtility.GetType(nextNode);
+                var inType = SystemEditorUtility.GetType(node);
+                var outType = SystemEditorUtility.GetType(nextNode);
 
                 if(inType == QuestSystemNodeType.Start && (outType == QuestSystemNodeType.Complete || outType == QuestSystemNodeType.Fail))
                 {
@@ -329,7 +329,7 @@ public class QuestSystemGraphView : GraphView
 
         foreach (var node in m_nodes)
         {
-            var edges = QuestSystemEditorUtility.GetAllOutEdge(node);
+            var edges = SystemEditorUtility.GetAllOutEdge(node);
             foreach(var e in edges)
             {
                 if (e.input == null)
@@ -376,7 +376,7 @@ public class QuestSystemGraphView : GraphView
 
             openNodes.Remove(current);
 
-            var edges = QuestSystemEditorUtility.GetAllOutEdge(current.node);
+            var edges = SystemEditorUtility.GetAllOutEdge(current.node);
             foreach(var e in edges)
             {
                 if (e.input == null)
@@ -566,7 +566,7 @@ public class QuestSystemGraphView : GraphView
                 if (outNode == null)
                     continue;
 
-                var edge = QuestSystemEditorUtility.ConnectNodes(node, connexion.currentPortName, outNode, connexion.nextPortName);
+                var edge = SystemEditorUtility.ConnectNodes(node, connexion.currentPortName, outNode, connexion.nextPortName);
                 if (edge != null)
                     edges.Add(edge);
             }
@@ -623,7 +623,7 @@ public class QuestSystemGraphView : GraphView
             }
         }
 
-        data.nodeType = QuestSystemEditorUtility.GetType(node);
+        data.nodeType = SystemEditorUtility.GetType(node);
 
         if(data.nodeType == QuestSystemNodeType.Objective)
         {

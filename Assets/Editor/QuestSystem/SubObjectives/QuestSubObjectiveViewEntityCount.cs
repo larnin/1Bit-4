@@ -28,9 +28,9 @@ public class QuestSubObjectiveViewEntityCount : QuestSubObjectiveViewBase
 
         var element = new VisualElement();
 
-        var typeElem = QuestSystemEditorUtility.CreateHorizontalLayout();
+        var typeElem = SystemEditorUtility.CreateHorizontalLayout();
         element.Add(typeElem);
-        typeElem.Add(QuestSystemEditorUtility.CreateCheckbox("", m_subObjective.useType, UseTypeChange));
+        typeElem.Add(SystemEditorUtility.CreateCheckbox("", m_subObjective.useType, UseTypeChange));
 
         var entityNames = new List<string>();
         foreach (var e in Global.instance.editorDatas.entities)
@@ -39,16 +39,16 @@ public class QuestSubObjectiveViewEntityCount : QuestSubObjectiveViewBase
         typesField.RegisterValueChangedCallback(EntityTypeChange);
         typeElem.Add(typesField);
 
-        var teamElem = QuestSystemEditorUtility.CreateHorizontalLayout();
+        var teamElem = SystemEditorUtility.CreateHorizontalLayout();
         element.Add(teamElem);
-        teamElem.Add(QuestSystemEditorUtility.CreateCheckbox("", m_subObjective.useTeam, UseTeamChange));
+        teamElem.Add(SystemEditorUtility.CreateCheckbox("", m_subObjective.useTeam, UseTeamChange));
 
         var teamField = new EnumField("Team", m_subObjective.team);
         teamField.RegisterValueChangedCallback(OnTeamChange);
         element.Add(teamElem);
         teamElem.Add(teamField);
 
-        element.Add(QuestSystemEditorUtility.CreateIntField(m_subObjective.count, "Count", OnCountChange));
+        element.Add(SystemEditorUtility.CreateIntField(m_subObjective.count, "Count", OnCountChange));
 
         var opField = new EnumField("Operator", m_subObjective.entityOperator);
         opField.RegisterValueChangedCallback(OnOperatorChange);

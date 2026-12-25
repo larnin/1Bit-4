@@ -42,10 +42,10 @@ public class QuestSystemQuestListWindow
         m_parent.style.height = 100;
 
         m_parent.Clear();
-        m_parent.Add(QuestSystemEditorUtility.CreateLabel("Active quests :"));
+        m_parent.Add(SystemEditorUtility.CreateLabel("Active quests :"));
 
         foreach (var name in questNames)
-            m_parent.Add(QuestSystemEditorUtility.CreateButton(name, ()=> { OnClicQuest(name); }));
+            m_parent.Add(SystemEditorUtility.CreateButton(name, ()=> { OnClicQuest(name); }));
     }
 
     void OnClicQuest(string name)

@@ -18,8 +18,8 @@ public class QuestSubObjectiveViewIsQuestCompleted : QuestSubObjectiveViewBase
     protected override VisualElement GetElementInternal()
     {
         var element = new VisualElement();
-        element.Add(QuestSystemEditorUtility.CreateTextField(m_subObjective.questName, "Quest Name", OnQuestChange));
-        var objectiveName = QuestSystemEditorUtility.CreateTextField(m_subObjective.objectiveName, "ObjectiveName", OnObjectiveChange);
+        element.Add(SystemEditorUtility.CreateTextField(m_subObjective.questName, "Quest Name", OnQuestChange));
+        var objectiveName = SystemEditorUtility.CreateTextField(m_subObjective.objectiveName, "ObjectiveName", OnObjectiveChange);
         objectiveName.tooltip = "If empty, check the completion of the whole quest";
         element.Add(objectiveName);
 

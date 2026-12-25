@@ -18,9 +18,9 @@ public class QuestSubObjectiveViewStartGamemode : QuestSubObjectiveViewBase
     {
         var element = new VisualElement();
 
-        element.Add(QuestSystemEditorUtility.CreateTextField(m_subObjective.name, "Name", OnNameChange));
+        element.Add(SystemEditorUtility.CreateTextField(m_subObjective.name, "Name", OnNameChange));
 
-        element.Add(QuestSystemEditorUtility.CreateObjectField("Gamemode", typeof(GamemodeAssetBase), false, m_subObjective.gamemode, OnGamemodeChange));
+        element.Add(SystemEditorUtility.CreateObjectField("Gamemode", typeof(GamemodeAssetBase), false, m_subObjective.gamemode, OnGamemodeChange));
 
         return element;
     }

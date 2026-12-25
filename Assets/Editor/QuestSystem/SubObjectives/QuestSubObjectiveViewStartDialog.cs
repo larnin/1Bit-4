@@ -26,7 +26,7 @@ public class QuestSubObjectiveViewStartDialog : QuestSubObjectiveViewBase
         endType.RegisterValueChangedCallback(OnEndTypeChange);
         element.Add(endType);
 
-        m_delayElement = QuestSystemEditorUtility.CreateFloatField(m_subObjective.delayToClose, "Delay to close", OnDelayChange);
+        m_delayElement = SystemEditorUtility.CreateFloatField(m_subObjective.delayToClose, "Delay to close", OnDelayChange);
         m_delayElement.tooltip = "Only active if the End type is CloseAfterTimer";
         element.Add(m_delayElement);
         UpdateDelayVisibility();
@@ -35,7 +35,7 @@ public class QuestSubObjectiveViewStartDialog : QuestSubObjectiveViewBase
         element.Add(m_textsContainer);
         UpdateTextsList();
 
-        element.Add(QuestSystemEditorUtility.CreateButton("Add", AddTextClick));
+        element.Add(SystemEditorUtility.CreateButton("Add", AddTextClick));
 
         return element;
     }
@@ -83,9 +83,9 @@ public class QuestSubObjectiveViewStartDialog : QuestSubObjectiveViewBase
 
             int index = i;
 
-            elem.Add(QuestSystemEditorUtility.CreateTextArea(m_subObjective.GetTextAt(i), null, (ChangeEvent<string> newValue) => { TextUpdate(newValue, index); }));
+            elem.Add(SystemEditorUtility.CreateTextArea(m_subObjective.GetTextAt(i), null, (ChangeEvent<string> newValue) => { TextUpdate(newValue, index); }));
 
-            var deleteButton = QuestSystemEditorUtility.CreateButton("  X", () => { RemoveText(index); });
+            var deleteButton = SystemEditorUtility.CreateButton("  X", () => { RemoveText(index); });
             deleteButton.style.width = 15;
             elem.Add(deleteButton);
 

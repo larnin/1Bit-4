@@ -16,7 +16,7 @@ public class QuestSubObjectiveViewStopQuest : QuestSubObjectiveViewBase
 
     protected override VisualElement GetElementInternal()
     {
-        return QuestSystemEditorUtility.CreateTextField(m_subObjective.questName, "QuestName", OnQuestChange);
+        return SystemEditorUtility.CreateTextField(m_subObjective.questName, "QuestName", OnQuestChange);
     }
 
     void OnQuestChange(ChangeEvent<string> quest)

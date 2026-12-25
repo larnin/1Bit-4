@@ -19,7 +19,7 @@ public class QuestSubObjectiveViewGamemodeStatus : QuestSubObjectiveViewBase
     {
         var element = new VisualElement();
 
-        element.Add(QuestSystemEditorUtility.CreateTextField(m_subObjective.name, "Name", OnNameChange));
+        element.Add(SystemEditorUtility.CreateTextField(m_subObjective.name, "Name", OnNameChange));
 
         var completion = new EnumField("Status", m_subObjective.status);
         completion.RegisterValueChangedCallback(OnStatusChange);

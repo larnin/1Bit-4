@@ -28,7 +28,7 @@ public class QuestSubObjectiveViewHaveResource : QuestSubObjectiveViewBase
         operatorField.RegisterValueChangedCallback(OnOperatorChange);
         element.Add(operatorField);
 
-        element.Add(QuestSystemEditorUtility.CreateFloatField(m_subObjective.quantity, "Quantity", OnQuantityChange));
+        element.Add(SystemEditorUtility.CreateFloatField(m_subObjective.quantity, "Quantity", OnQuantityChange));
 
         return element;
     }

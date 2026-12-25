@@ -44,7 +44,7 @@ public class QuestSystemGraph : EditorWindow
 
         m_graphView.StretchToParentSize();
 
-        VisualElement horizontal = QuestSystemEditorUtility.CreateHorizontalLayout();
+        VisualElement horizontal = SystemEditorUtility.CreateHorizontalLayout();
         horizontal.style.flexGrow = 2;
 
         VisualElement element = new VisualElement();
@@ -86,17 +86,17 @@ public class QuestSystemGraph : EditorWindow
 
     void AddMenusWindows()
     {
-        VisualElement baseWindow = QuestSystemEditorUtility.CreateHorizontalLayout();
+        VisualElement baseWindow = SystemEditorUtility.CreateHorizontalLayout();
         baseWindow.style.height = new StyleLength(new Length(90, LengthUnit.Pixel));
 
         VisualElement menuWindow = new VisualElement();
         menuWindow.style.width = 120;
         baseWindow.Add(menuWindow);
 
-        menuWindow.Add(QuestSystemEditorUtility.CreateButton("New", NewFile));
-        menuWindow.Add(QuestSystemEditorUtility.CreateButton("Load", Load));
-        menuWindow.Add(QuestSystemEditorUtility.CreateButton("Save", SaveChanges));
-        menuWindow.Add(QuestSystemEditorUtility.CreateButton("Save As", SaveAs));
+        menuWindow.Add(SystemEditorUtility.CreateButton("New", NewFile));
+        menuWindow.Add(SystemEditorUtility.CreateButton("Load", Load));
+        menuWindow.Add(SystemEditorUtility.CreateButton("Save", SaveChanges));
+        menuWindow.Add(SystemEditorUtility.CreateButton("Save As", SaveAs));
 
         if (m_errorWindow == null)
             m_errorWindow = new QuestSystemErrorWindow();

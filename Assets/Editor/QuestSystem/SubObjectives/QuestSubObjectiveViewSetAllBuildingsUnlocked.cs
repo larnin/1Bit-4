@@ -18,9 +18,9 @@ public class QuestSubObjectiveViewSetAllBuildingsUnlocked : QuestSubObjectiveVie
     {
         var element = new VisualElement();
 
-        element.Add(QuestSystemEditorUtility.CreateCheckbox("Unlocked", m_subObjective.unlocked, OnLockChange));
+        element.Add(SystemEditorUtility.CreateCheckbox("Unlocked", m_subObjective.unlocked, OnLockChange));
 
-        element.Add(QuestSystemEditorUtility.CreateCheckbox("Globaly", m_subObjective.globalyUnlocked, OnGlobalyChange));
+        element.Add(SystemEditorUtility.CreateCheckbox("Globaly", m_subObjective.globalyUnlocked, OnGlobalyChange));
 
         return element;
     }

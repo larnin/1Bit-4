@@ -14,33 +14,17 @@ public enum QuestSystemNodeDisplayState
     Completed,
 }
 
-public class QuestSystemNode : Node
+public class QuestSystemNode : NodeBase
 {
     public static Color errorBorderColor = new Color(1, 0, 0);
     public static Color errorBackgroundColor = new Color(0.5f, 0.2f, 0.2f);
     public static Color ongoingBackgroundColor = new Color(0.1f, 0.6f, 0.1f);
     public static Color completedBackgroundColor = new Color(0.1f, 0.2f, 0.6f);
 
-    public string ID { get; set; }
-    public string NodeName { get; set; }
-
     protected QuestSystemGraphView m_graphView;
 
     protected bool m_error = false;
     protected QuestSystemNodeDisplayState m_displayState = QuestSystemNodeDisplayState.Default;
-
-    public QuestSystemGraphView GetGraph()
-    {
-        return m_graphView;
-    }
-
-    public override void BuildContextualMenu(ContextualMenuPopulateEvent evt)
-    {
-        evt.menu.AppendAction("Disconnect Input Port", actionEvent => DisconnectInputPorts());
-        evt.menu.AppendAction("Disconnect Output Port", actionEvent => DisconnectOutputPorts());
-
-        base.BuildContextualMenu(evt);
-    }
 
     public virtual void Initialize(string nodeName, QuestSystemGraphView view, Vector2 position, bool createID = true)
     {
@@ -51,6 +35,7 @@ public class QuestSystemNode : Node
         SetPosition(new Rect(position, Vector2.zero));
 
         m_graphView = view;
+        SetBaseGraphView(view);
 
         mainContainer.AddToClassList("quest-node__main-container");
         extensionContainer.AddToClassList("quest-node__extension-container");
@@ -63,7 +48,7 @@ public class QuestSystemNode : Node
     {
         /* TITLE CONTAINER */
 
-        TextField dialogueNameTextField = QuestSystemEditorUtility.CreateTextField(NodeName, null, callback =>
+        TextField dialogueNameTextField = SystemEditorUtility.CreateTextField(NodeName, null, callback =>
         {
             TextField target = (TextField)callback.target;
 
@@ -83,35 +68,6 @@ public class QuestSystemNode : Node
         titleContainer.Insert(0, dialogueNameTextField);
 
         RefreshExpandedState();
-    }
-
-    public void DisconnectAllPorts()
-    {
-        DisconnectInputPorts();
-        DisconnectOutputPorts();
-    }
-
-    private void DisconnectInputPorts()
-    {
-        DisconnectPorts(inputContainer);
-    }
-
-    private void DisconnectOutputPorts()
-    {
-        DisconnectPorts(outputContainer);
-    }
-
-    private void DisconnectPorts(VisualElement container)
-    {
-        foreach (Port port in container.Children())
-        {
-            if (!port.connected)
-            {
-                continue;
-            }
-
-            m_graphView.DeleteElements(port.connections);
-        }
     }
 
     public virtual void UpdateStyle(bool error)
@@ -138,10 +94,5 @@ public class QuestSystemNode : Node
             default:
                 break;
         }
-    }
-
-    public virtual VisualElement GetDetailElement()
-    {
-        return null;
     }
 }
